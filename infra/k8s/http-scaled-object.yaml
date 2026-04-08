@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: stellar-margulis-7708f0dbb1-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-937e98-coll-c4e55c4151d24ebb9e0e90cf208ede8f/ # e.g. /infallible-naveen-... stellar-margulis-7708f0dbb1/
+  scaleTargetRef:
+    name: stellar-margulis-7708f0dbb1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: stellar-margulis-7708f0dbb1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
